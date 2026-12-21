@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /share/
+Disallow: /auth
+Disallow: /login
+Disallow: /signup
+
+Sitemap: https://research.anoneurx.com/sitemap.xml
