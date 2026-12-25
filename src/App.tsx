@@ -12,7 +12,6 @@ import PublicLayout from './layouts/PublicLayout';
 
 const Research = React.lazy(() => import('./pages/research/Research'));
 const AstraResearchPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.ResearchPage })));
-const StrategicKPIs = React.lazy(() => import('./pages/research/StrategicKPIs'));
 const NotFound = React.lazy(() => import('./pages/other/NotFound'));
 
 /** /auth, /login and /signup -> auth.anoneurx.com, and back to this site afterwards */
@@ -37,7 +36,15 @@ function App() {
                 <Routes>
                   <Route path="/" element={<PublicLayout />}>
                     <Route path="research" element={<Research />} />
-                    <Route path="strategic-kpis" element={<StrategicKPIs />} />
+                    <Route path="read/:id" element={<Navigate to="/research" replace />} />
+                    <Route path="read-paper/:id" element={<Navigate to="/research" replace />} />
+                    <Route path="research/read/:id" element={<Navigate to="/research" replace />} />
+                    <Route path="research/read-paper/:id" element={<Navigate to="/research" replace />} />
+                    <Route path="share/paper/:id" element={<Navigate to="/research" replace />} />
+                    <Route path="share/read/:id" element={<Navigate to="/research" replace />} />
+                    <Route path="share/:id" element={<Navigate to="/research" replace />} />
+                    <Route path="view-in-journal" element={<Navigate to="/research" replace />} />
+                    <Route path="strategic-kpis" element={<Navigate to="/research" replace />} />
                     <Route path="research" element={<AstraResearchPage />} />
                     <Route path="auth" element={<ToAuth />} />
                     <Route path="login" element={<ToAuth mode="login" />} />

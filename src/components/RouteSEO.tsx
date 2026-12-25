@@ -27,7 +27,6 @@ const map: Record<string, Entry> = {
     title: "Anoneurx Research",
     description: "Applied research from Anoneurx across AI, systems, distributed compute and security.",
   },
-  "/strategic-kpis": { title: "Strategic KPIs — Anoneurx", description: "Anoneurx research strategy, milestones and KPIs." },
   "/auth": { title: "Sign in — Anoneurx", description: "Sign in to Anoneurx." },
   "/login": { title: "Log in — Anoneurx", description: "Log in to Anoneurx." },
   "/signup": { title: "Create your Anoneurx account", description: "Create a free Anoneurx account." },

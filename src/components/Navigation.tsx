@@ -31,7 +31,6 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Research", path: "/research" },
-    { name: "Strategic KPIs", path: "/strategic-kpis" },
     { name: "Collaboration", path: "/collaboration" },
   ];
 
