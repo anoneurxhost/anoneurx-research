@@ -2,7 +2,7 @@ import React from "react";
 import PageTransition from "@/components/PageTransition";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { TrendingUp, TrendingDown, Target, DollarSign, Users, Calendar } from "lucide-react";
+import { TrendingUp, TrendingDown, Target, DollarSign, Calendar } from "lucide-react";
 
 const StrategicKPIs = () => {
   const kpis = [
@@ -15,26 +15,6 @@ const StrategicKPIs = () => {
       change: "+15%",
       period: "Q4 2024",
       icon: <DollarSign className="w-6 h-6" />
-    },
-    {
-      title: "Active Projects",
-      value: "47",
-      target: "60",
-      progress: 78,
-      trend: "up", 
-      change: "+12%",
-      period: "This Month",
-      icon: <Target className="w-6 h-6" />
-    },
-    {
-      title: "Employee Satisfaction",
-      value: "4.2/5",
-      target: "4.5/5",
-      progress: 84,
-      trend: "up",
-      change: "+8%",
-      period: "Last Survey",
-      icon: <Users className="w-6 h-6" />
     },
     {
       title: "Client Retention Rate",
@@ -71,31 +51,23 @@ const StrategicKPIs = () => {
   const departmentMetrics = [
     {
       department: "AI Development",
-      projects: 12,
       efficiency: 92,
-      budget: "$450K",
-      team: 15
+      budget: "$450K"
     },
     {
       department: "Web & Mobile",
-      projects: 8,
       efficiency: 88,
-      budget: "$320K", 
-      team: 12
+      budget: "$320K"
     },
     {
       department: "Blockchain",
-      projects: 6,
       efficiency: 95,
-      budget: "$280K",
-      team: 8
+      budget: "$280K"
     },
     {
       department: "Cybersecurity",
-      projects: 4,
       efficiency: 90,
-      budget: "$200K",
-      team: 6
+      budget: "$200K"
     }
   ];
 
@@ -172,17 +144,14 @@ const StrategicKPIs = () => {
                       <thead>
                         <tr className="border-b border-white/10">
                           <th className="text-left text-white font-medium py-3">Department</th>
-                          <th className="text-left text-white font-medium py-3">Active Projects</th>
                           <th className="text-left text-white font-medium py-3">Efficiency</th>
                           <th className="text-left text-white font-medium py-3">Budget</th>
-                          <th className="text-left text-white font-medium py-3">Team Size</th>
                         </tr>
                       </thead>
                       <tbody>
                         {departmentMetrics.map((dept, index) => (
                           <tr key={index} className="border-b border-white/5">
                             <td className="py-4 text-white font-medium">{dept.department}</td>
-                            <td className="py-4 text-gray-300">{dept.projects}</td>
                             <td className="py-4">
                               <div className="flex items-center space-x-2">
                                 <Progress value={dept.efficiency} className="h-2 w-16" />
@@ -190,7 +159,6 @@ const StrategicKPIs = () => {
                               </div>
                             </td>
                             <td className="py-4 text-gray-300">{dept.budget}</td>
-                            <td className="py-4 text-gray-300">{dept.team} members</td>
                           </tr>
                         ))}
                       </tbody>

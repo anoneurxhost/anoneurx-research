@@ -31,7 +31,6 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Research", path: "/research" },
-    { name: "View in Journal", path: "/view-in-journal" },
     { name: "Strategic KPIs", path: "/strategic-kpis" },
     { name: "Collaboration", path: "/collaboration" },
   ];
@@ -223,10 +222,12 @@ const Navigation = () => {
       )}
 
       {/* Notification Panel */}
-      <NotificationPanel
-        isOpen={isNotificationOpen}
-        onClose={() => setIsNotificationOpen(false)}
-      />
+      {user && (
+        <NotificationPanel
+          isOpen={isNotificationOpen}
+          onClose={() => setIsNotificationOpen(false)}
+        />
+      )}
     </header>
   );
 };

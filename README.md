@@ -1,6 +1,6 @@
 # Anoneurx Research
 
-The site at **research.anoneurx.com**. Pages: `/`, `/view-in-journal`, `/strategic-kpis`, `/read/:id`
+The site at **research.anoneurx.com**. Pages: `/`, `/strategic-kpis`
 
 ## Run
 

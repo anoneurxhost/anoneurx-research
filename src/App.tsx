@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import SiteRouter from './lib/SiteRouter';
 import { signInUrl } from './lib/authHandoff';
 import PageLoader from './components/PageLoader';
@@ -11,8 +11,6 @@ import { UserProvider } from './contexts/UserContext';
 import PublicLayout from './layouts/PublicLayout';
 
 const Research = React.lazy(() => import('./pages/research/Research'));
-const ReadPaper = React.lazy(() => import('./pages/research/ReadPaper'));
-const ViewInJournal = React.lazy(() => import('./pages/research/ViewInJournal'));
 const AstraResearchPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.ResearchPage })));
 const StrategicKPIs = React.lazy(() => import('./pages/research/StrategicKPIs'));
 const NotFound = React.lazy(() => import('./pages/other/NotFound'));
@@ -27,12 +25,6 @@ const ToAuth = ({ mode }: { mode?: string }) => {
   return <PageLoader />;
 };
 
-/** Legacy paper URLs (/read-paper/:id, /research/read/:id) → canonical /read/:id */
-const LegacyPaperRedirect = () => {
-  const { id } = useParams();
-  return <Navigate to={`/read/${id}`} replace />;
-};
-
 /** Routes use app paths, which src/lib/site.ts maps to this site's addresses. */
 function App() {
   return (
@@ -45,14 +37,6 @@ function App() {
                 <Routes>
                   <Route path="/" element={<PublicLayout />}>
                     <Route path="research" element={<Research />} />
-                    <Route path="read/:id" element={<ReadPaper />} />
-                    <Route path="read-paper/:id" element={<LegacyPaperRedirect />} />
-                    <Route path="research/read/:id" element={<LegacyPaperRedirect />} />
-                    <Route path="research/read-paper/:id" element={<LegacyPaperRedirect />} />
-                    <Route path="share/paper/:id" element={<ReadPaper />} />
-                    <Route path="share/read/:id" element={<ReadPaper />} />
-                    <Route path="share/:id" element={<ReadPaper />} />
-                    <Route path="view-in-journal" element={<ViewInJournal />} />
                     <Route path="strategic-kpis" element={<StrategicKPIs />} />
                     <Route path="research" element={<AstraResearchPage />} />
                     <Route path="auth" element={<ToAuth />} />
